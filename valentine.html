@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shanny, Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        max-width: 420px;
+        width: 90%;
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    p {
+        font-size: 18px;
+        color: #333;
+    }
+
+    .buttons {
+        margin-top: 30px;
+        position: relative;
+        height: 80px;
+    }
+
+    button {
+        padding: 12px 26px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ccc;
+        position: absolute;
+        left: 200px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .gifts {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 25px;
+    }
+
+    .gift {
+        font-size: 42px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .gift:hover {
+        transform: scale(1.25);
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 16px;
+        color: #444;
+        min-height: 45px;
+    }
+
+    .letter {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 15px;
+        background: #fff0f3;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #333;
+        display: none;
+    }
+
+    .signature {
+        margin-top: 15px;
+        font-style: italic;
+        color: #ff4d6d;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- FIRST CARD -->
+<div class="card" id="mainCard">
+    <h1>Shanny 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<!-- YES CARD -->
+<div class="card hidden" id="yesCard">
+    <h1>Shanny, you said YES! 💘</h1>
+    <p>You just made my heart smile.</p>
+
+    <div class="gifts">
+        <div class="gift" onclick="openGift(1)">🧸</div>
+        <div class="gift" onclick="openGift(2)">💓</div>
+        <div class="gift" onclick="openGift(3)">🎁</div>
+    </div>
+
+    <div class="message" id="giftMessage"></div>
+
+    <!-- LOVE LETTER -->
+    <div class="letter" id="loveLetter">
+        <p>
+            To wifey Shanny, mon chéri 💕<br><br>
+            From the moment you came into my life, everything felt a little warmer
+            and brighter. Your smile, your laugh, and the way you simply exist
+            make my days better than you know.
+        </p>
+
+        <p>
+            This little page is my way of asking something that means more to me
+            than words can explain. Thank you for being you, and for making my
+            heart choose you every single time.
+        </p>
+
+        <div class="signature">
+            With all my heart,<br>
+            — Husby Semenya ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const mainCard = document.getElementById("mainCard");
+    const yesCard = document.getElementById("yesCard");
+    const giftMessage = document.getElementById("giftMessage");
+    const loveLetter = document.getElementById("loveLetter");
+
+    let dodgeCount = 0;
+    let giftsOpened = 0;
+
+    // Playful "No" button dodge
+    noBtn.addEventListener("mouseover", () => {
+        if (dodgeCount < 6) {
+            const x = Math.random() * 240;
+            const y = Math.random() * 50;
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+            dodgeCount++;
+        }
+    });
+
+    // Yes button
+    yesBtn.addEventListener("click", () => {
+        mainCard.classList.add("hidden");
+        yesCard.classList.remove("hidden");
+    });
+
+    // Gifts logic
+    function openGift(gift) {
+        if (gift === 1) {
+            giftMessage.textContent =
+            "This teddy bear carries all my hugs for you, whenever you need them 🧸❤️";
+        } 
+        else if (gift === 2) {
+            giftMessage.textContent =
+            "My heart beats a little faster every time I think about you 💓";
+        } 
+        else if (gift === 3) {
+            giftMessage.textContent =
+            "A mysterious gift… because our story is only beginning ✨🎁";
+        }
+
+        giftsOpened++;
+        if (giftsOpened >= 3) {
+            loveLetter.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
